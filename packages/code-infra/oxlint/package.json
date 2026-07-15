@@ -1,0 +1,31 @@
+{
+  "name": "@mflow/oxlint",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "common.json",
+    "react.json",
+    "package.json"
+  ],
+  "type": "module",
+  "exports": {
+    "./common.json": "./common.json",
+    "./react.json": "./react.json"
+  },
+  "scripts": {},
+  "dependencies": {},
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "catalog:lint",
+    "eslint-plugin-unused-imports": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint",
+    "rimraf": "catalog:"
+  },
+  "peerDependencies": {
+    "@stylistic/eslint-plugin": "catalog:lint",
+    "eslint-plugin-unused-imports": "catalog:lint",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint"
+  }
+}

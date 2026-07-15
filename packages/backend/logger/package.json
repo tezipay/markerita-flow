@@ -1,0 +1,54 @@
+{
+  "name": "@mflow/logger",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "cleanup": "rimraf ./dist",
+    "build": "pnpm run cleanup && tsc",
+    "lint": "oxlint . --quiet",
+    "lint:fix": "oxlint . --fix",
+    "format": "oxfmt . --check",
+    "format:fix": "oxfmt .",
+    "typecheck": "tsc --noEmit",
+    "quality-check": "concurrently \"pnpm run format\" \"pnpm run lint\" \"pnpm run typecheck\""
+  },
+  "dependencies": {
+    "@mflow/config": "workspace:*",
+    "@mflow/decorators": "workspace:*",
+    "@piplup/di3": "catalog:",
+    "pino": "^10.3.1",
+    "pino-pretty": "^13.0.0",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "@mflow/oxfmt": "workspace:*",
+    "@mflow/oxlint": "workspace:*",
+    "@mflow/typescript": "workspace:*",
+    "@types/node": "catalog:types",
+    "concurrently": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint"
+  },
+  "peerDependencies": {
+    "@mflow/config": "workspace:*",
+    "@mflow/decorators": "workspace:*",
+    "@piplup/di3": "catalog:",
+    "pino": "^10.3.1",
+    "winston": "^3.19.0"
+  }
+}

@@ -1,0 +1,3071 @@
+{
+	"version": "8",
+	"dialect": "postgres",
+	"id": "1d5a3ddb-bed7-4ce7-b18e-789053b841b0",
+	"prevIds": ["00000000-0000-0000-0000-000000000000"],
+	"ddl": [
+		{
+			"values": ["success", "failure"],
+			"name": "audit_outcome",
+			"entityType": "enums",
+			"schema": "public"
+		},
+		{
+			"values": ["active", "disabled", "revoked"],
+			"name": "credential_status",
+			"entityType": "enums",
+			"schema": "public"
+		},
+		{
+			"values": ["password"],
+			"name": "credential_type",
+			"entityType": "enums",
+			"schema": "public"
+		},
+		{
+			"values": ["active", "blocked", "deleted"],
+			"name": "identity_status",
+			"entityType": "enums",
+			"schema": "public"
+		},
+		{
+			"values": ["active", "invited", "suspended"],
+			"name": "identity_membership_status",
+			"entityType": "enums",
+			"schema": "public"
+		},
+		{
+			"values": ["active", "suspended", "deleted"],
+			"name": "tenant_status",
+			"entityType": "enums",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "audit_logs",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "sessions",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "permissions",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "role_permissions",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "credentials",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "passkey_credentials",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "password_credentials",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "password_credential_history",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "devices",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "identities",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "identity_profiles",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "identity_attributes",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "identity_emails",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "identity_phones",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "identity_roles",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "identity_tenants",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "tenant_domains",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"isRlsEnabled": false,
+			"name": "tenants",
+			"entityType": "tables",
+			"schema": "public"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "tenant_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "event",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "audit_outcome",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'success'",
+			"generated": null,
+			"identity": null,
+			"name": "outcome",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "resource_type",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "resource_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "ip_address",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "user_agent",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'{}'",
+			"generated": null,
+			"identity": null,
+			"name": "metadata",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "device_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "credential_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "last_activity_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "expires_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "revoked_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "permissions"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "name",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "permissions"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "description",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "permissions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "permissions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "permissions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "role_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "permission_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "credential_type",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "type",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "credential_status",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'active'",
+			"generated": null,
+			"identity": null,
+			"name": "status",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "name",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "last_used_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "expires_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "credential_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "credential_identifier",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "public_key",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "integer",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "0",
+			"generated": null,
+			"identity": null,
+			"name": "sign_count",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "aaguid",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "is_backup_enabled",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "is_backed_up",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "transports",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "last_used_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "credential_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "password_hash",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "password_changed_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credential_history"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "password_credential_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credential_history"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "password_hash",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credential_history"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "password_credential_history"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "name",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identifier",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "operating_system",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "operating_system_version",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "client",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "client_version",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "model",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "is_trusted",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "last_seen_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identities"
+		},
+		{
+			"type": "identity_status",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'active'",
+			"generated": null,
+			"identity": null,
+			"name": "status",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identities"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identities"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identities"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "deleted_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identities"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "varchar(100)",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "first_name",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "varchar(100)",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "last_name",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "varchar(255)",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "display_name",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "text",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "avatar_url",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "metadata",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_attributes"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_attributes"
+		},
+		{
+			"type": "varchar(100)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "key",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_attributes"
+		},
+		{
+			"type": "jsonb",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "value",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_attributes"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_attributes"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"type": "varchar(320)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "email",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "is_primary",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "verified",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"type": "varchar(20)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "phone",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"type": "varchar(5)",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "country_code",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "is_primary",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "verified",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "tenant_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "role_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "identity_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "tenant_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"type": "identity_membership_status",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'active'",
+			"generated": null,
+			"identity": null,
+			"name": "status",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "tenant_id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "varchar(255)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "domain",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "is_primary",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "boolean",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "false",
+			"generated": null,
+			"identity": null,
+			"name": "is_verified",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": false,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "verified_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"type": "uuid",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "gen_random_uuid()",
+			"generated": null,
+			"identity": null,
+			"name": "id",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenants"
+		},
+		{
+			"type": "varchar(255)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "name",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenants"
+		},
+		{
+			"type": "varchar(100)",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": null,
+			"generated": null,
+			"identity": null,
+			"name": "slug",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenants"
+		},
+		{
+			"type": "tenant_status",
+			"typeSchema": "public",
+			"notNull": true,
+			"dimensions": 0,
+			"default": "'active'",
+			"generated": null,
+			"identity": null,
+			"name": "status",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenants"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "created_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenants"
+		},
+		{
+			"type": "timestamp with time zone",
+			"typeSchema": null,
+			"notNull": true,
+			"dimensions": 0,
+			"default": "now()",
+			"generated": null,
+			"identity": null,
+			"name": "updated_at",
+			"entityType": "columns",
+			"schema": "public",
+			"table": "tenants"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "tenant_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "audit_logs_tenant_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "audit_logs_identity_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "event",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "audit_logs_event_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "resource_type",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "resource_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "audit_logs_resource_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "created_at",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "audit_logs_created_at_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "sessions_identity_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "device_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "sessions_device_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "credential_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "sessions_credential_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "expires_at",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "sessions_expires_at_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "last_activity_at",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "sessions_last_activity_at_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "name",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "permissions_name_uq",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "permissions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "name",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "permissions_name_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "permissions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "role_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "permission_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "role_permissions_role_permission_uq",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "role_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "role_permissions_role_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "permission_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "role_permissions_permission_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "credentials_identity_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "type",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "credentials_type_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "credential_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "passkey_credentials_credential_id_uq",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "credential_identifier",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "passkey_credentials_identifier_uq",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "credential_identifier",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "passkey_credentials_identifier_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "credential_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "password_credentials_credential_id_uq",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "password_credential_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "password_credential_history_password_credential_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "password_credential_history"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "devices_identity_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identifier",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "devices_identifier_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "last_seen_at",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "devices_last_seen_at_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_profiles_identity_unique",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "key",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_attribute_lookup",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_attributes"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "email",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_email_lookup",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "tenant_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "role_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_roles_identity_tenant_role_uq",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_roles_identity_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "tenant_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_roles_tenant_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "role_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_roles_role_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "identity_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				},
+				{
+					"value": "tenant_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "identity_tenant_unique",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "domain",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "tenant_domains_domain_unique",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "tenant_id",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": false,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "tenant_domains_tenant_id_idx",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"nameExplicit": true,
+			"columns": [
+				{
+					"value": "slug",
+					"isExpression": false,
+					"asc": true,
+					"nullsFirst": false,
+					"opclass": null
+				}
+			],
+			"isUnique": true,
+			"where": null,
+			"with": "",
+			"method": "btree",
+			"concurrently": false,
+			"name": "tenants_slug_unique",
+			"entityType": "indexes",
+			"schema": "public",
+			"table": "tenants"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["tenant_id"],
+			"schemaTo": "public",
+			"tableTo": "tenants",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"name": "audit_logs_tenant_id_tenants_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"name": "audit_logs_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "audit_logs"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "sessions_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["device_id"],
+			"schemaTo": "public",
+			"tableTo": "devices",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"name": "sessions_device_id_devices_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["credential_id"],
+			"schemaTo": "public",
+			"tableTo": "credentials",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "SET NULL",
+			"name": "sessions_credential_id_credentials_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "sessions"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["role_id"],
+			"schemaTo": "public",
+			"tableTo": "roles",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "RESTRICT",
+			"name": "role_permissions_role_id_roles_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["permission_id"],
+			"schemaTo": "public",
+			"tableTo": "permissions",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "RESTRICT",
+			"name": "role_permissions_permission_id_permissions_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "role_permissions"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "credentials_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "credentials"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["credential_id"],
+			"schemaTo": "public",
+			"tableTo": "credentials",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "passkey_credentials_credential_id_credentials_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "passkey_credentials"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["credential_id"],
+			"schemaTo": "public",
+			"tableTo": "credentials",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "password_credentials_credential_id_credentials_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "password_credentials"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["password_credential_id"],
+			"schemaTo": "public",
+			"tableTo": "password_credentials",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "password_credential_history_z6teU1fj9nyT_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "password_credential_history"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "devices_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "devices"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_profiles_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_profiles"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_attributes_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_attributes"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_emails_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_emails"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_phones_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_phones"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_roles_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["tenant_id"],
+			"schemaTo": "public",
+			"tableTo": "tenants",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_roles_tenant_id_tenants_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["role_id"],
+			"schemaTo": "public",
+			"tableTo": "roles",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "RESTRICT",
+			"name": "identity_roles_role_id_roles_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_roles"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["identity_id"],
+			"schemaTo": "public",
+			"tableTo": "identities",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_tenants_identity_id_identities_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["tenant_id"],
+			"schemaTo": "public",
+			"tableTo": "tenants",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "identity_tenants_tenant_id_tenants_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "identity_tenants"
+		},
+		{
+			"nameExplicit": false,
+			"columns": ["tenant_id"],
+			"schemaTo": "public",
+			"tableTo": "tenants",
+			"columnsTo": ["id"],
+			"onUpdate": "NO ACTION",
+			"onDelete": "CASCADE",
+			"name": "tenant_domains_tenant_id_tenants_id_fkey",
+			"entityType": "fks",
+			"schema": "public",
+			"table": "tenant_domains"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "audit_logs_pkey",
+			"schema": "public",
+			"table": "audit_logs",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "sessions_pkey",
+			"schema": "public",
+			"table": "sessions",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "permissions_pkey",
+			"schema": "public",
+			"table": "permissions",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "role_permissions_pkey",
+			"schema": "public",
+			"table": "role_permissions",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "credentials_pkey",
+			"schema": "public",
+			"table": "credentials",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "passkey_credentials_pkey",
+			"schema": "public",
+			"table": "passkey_credentials",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "password_credentials_pkey",
+			"schema": "public",
+			"table": "password_credentials",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "password_credential_history_pkey",
+			"schema": "public",
+			"table": "password_credential_history",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "devices_pkey",
+			"schema": "public",
+			"table": "devices",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "identities_pkey",
+			"schema": "public",
+			"table": "identities",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "identity_profiles_pkey",
+			"schema": "public",
+			"table": "identity_profiles",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "identity_attributes_pkey",
+			"schema": "public",
+			"table": "identity_attributes",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "identity_emails_pkey",
+			"schema": "public",
+			"table": "identity_emails",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "identity_phones_pkey",
+			"schema": "public",
+			"table": "identity_phones",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "identity_roles_pkey",
+			"schema": "public",
+			"table": "identity_roles",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "identity_tenants_pkey",
+			"schema": "public",
+			"table": "identity_tenants",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "tenant_domains_pkey",
+			"schema": "public",
+			"table": "tenant_domains",
+			"entityType": "pks"
+		},
+		{
+			"columns": ["id"],
+			"nameExplicit": false,
+			"name": "tenants_pkey",
+			"schema": "public",
+			"table": "tenants",
+			"entityType": "pks"
+		}
+	],
+	"renames": []
+}

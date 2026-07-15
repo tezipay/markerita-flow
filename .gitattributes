@@ -1,0 +1,4 @@
+# Normalize line endings across platforms.
+# This prevents CRLF/LF issues when collaborating across Windows, macOS, and Linux,
+# and ensures scripts behave correctly in CI/CD environments.
+*.sh text eol=lf

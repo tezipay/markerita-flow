@@ -2,19 +2,28 @@
   "name": "markerita-flow",
   "private": true,
   "scripts": {
-    "build": "turbo run build",
-    "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
-    "check-types": "turbo run check-types"
+    "preinstall": "npx pmwarden pnpm",
+    "cleanup": "node ./scripts/cleanup.mjs",
+    "dev:web": "turbo run dev --filter=web",
+    "format": "oxfmt . --check",
+    "format:fix": "oxfmt .",
+    "quality-check": "turbo run quality-check",
+    "keep-sorted": "node ./scripts/keep-sorted.mjs",
+    "infra:up": "zx ./scripts/start-infra.mjs",
+    "infra:down": "zx ./scripts/stop-infra.mjs"
   },
   "devDependencies": {
-    "prettier": "^3.7.4",
+    "@mflow/oxfmt": "workspace:*",
+    "concurrently": "catalog:",
+    "fast-glob": "catalog:",
+    "oxfmt": "catalog:",
+    "rimraf": "catalog:",
     "turbo": "^2.10.2",
-    "typescript": "5.9.2"
+    "typescript": "catalog:",
+    "zx": "^8.1.0"
   },
-  "packageManager": "pnpm@9.0.0",
   "engines": {
-    "node": ">=18"
-  }
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.9.0"
 }

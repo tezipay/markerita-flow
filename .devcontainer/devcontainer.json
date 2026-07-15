@@ -1,0 +1,52 @@
+{
+  "name": "MFlow Dev Container",
+  "dockerComposeFile": [
+    "../infra/docker-compose.yml",
+    "docker-compose.yml"
+  ],
+  "service": "workspace",
+  "workspaceFolder": "/workspace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "karyfoundation.comment",
+        "EditorConfig.EditorConfig",
+        "oxc-project.oxc-vscode",
+        "stylelint.vscode-stylelint",
+        "kalimahapps.tailwind-config-viewer",
+        "bradlc.vscode-tailwindcss",
+        "alfredbirk.tailwind-documentation"
+      ]
+    }
+  },
+  "forwardPorts": [
+    3000,
+    3001,
+    5432,
+    6379,
+    9999
+  ],
+  "portsAttributes": {
+    "3000": {
+      "label": "Web Frontend",
+      "onAutoForward": "notify"
+    },
+    "3001": {
+      "label": "Auth Service",
+      "onAutoForward": "notify"
+    },
+    "5432": {
+      "label": "PostgreSQL",
+      "onAutoForward": "ignore"
+    },
+    "6379": {
+      "label": "Redis",
+      "onAutoForward": "ignore"
+    },
+    "9999": {
+      "label": "GoTrue Auth API",
+      "onAutoForward": "notify"
+    }
+  },
+  "postCreateCommand": "corepack enable pnpm && pnpm install"
+}

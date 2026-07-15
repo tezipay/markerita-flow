@@ -1,0 +1,48 @@
+{
+  "name": "@mflow/db",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "drizzle"
+  ],
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "cleanup": "rimraf ./dist",
+    "build": "pnpm run cleanup && tsc",
+    "format": "oxfmt . --check",
+    "format:fix": "oxfmt .",
+    "lint": "oxlint . --quiet",
+    "lint:fix": "oxlint . --fix",
+    "typecheck": "tsc --noEmit",
+    "drizzle:postgres:generate": "drizzle-kit generate --config=drizzle.postgres.config.ts",
+    "drizzle:postgres:check": "drizzle-kit check --config=drizzle.postgres.config.ts",
+    "quality-check": "concurrently \"pnpm run format\" \"pnpm run lint\" \"pnpm run typecheck\" \"pnpm run drizzle:postgres:check\""
+  },
+  "dependencies": {
+    "drizzle-orm": "catalog:"
+  },
+  "devDependencies": {
+    "@mflow/oxfmt": "workspace:*",
+    "@mflow/oxlint": "workspace:*",
+    "@mflow/typescript": "workspace:*",
+    "@types/node": "catalog:types",
+    "concurrently": "catalog:",
+    "drizzle-kit": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint",
+    "rimraf": "catalog:",
+    "zod": "catalog:"
+  }
+}

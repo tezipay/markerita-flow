@@ -1,0 +1,19 @@
+.DS_Store
+
+# env files
+.env
+.env.local
+
+# Log files
+yarn-debug.log*
+yarn-error.log*
+
+# Editor directories and files
+.idea
+.vscode
+.editorconfig
+tsconfig.json
+*.tsbuildinfo
+
+# Turbo files
+.turbo

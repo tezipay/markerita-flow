@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  workspace:
+    image: mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm
+    container_name: mflow-workspace
+    volumes:
+      - ..:/workspace:cached
+    command: /bin/sh -c "while sleep 1000; do :; done"
+    env_file:
+      - ../.env
+    networks:
+      - mflow-network
+
+networks:
+  mflow-network:
+    name: mflow-network
+    external: true

@@ -1,0 +1,13 @@
+src/**/*.{ts,tsx,scss,snap}
+!dist
+
+storybook-static
+.storybook
+
+.browserslistrc
+jest.config.js
+vite.config.ts
+vite.config.mts
+
+*.md
+*.stories.{js,jsx,ts,tsx}

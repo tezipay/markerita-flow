@@ -1,0 +1,66 @@
+{
+  "name": "@mflow/utils",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./object": {
+      "types": "./dist/object/index.d.ts",
+      "default": "./dist/object/index.js"
+    },
+    "./router": {
+      "types": "./dist/router/index.d.ts",
+      "default": "./dist/router/index.js"
+    },
+    "./env": {
+      "types": "./dist/env/index.d.ts",
+      "default": "./dist/env/index.js"
+    },
+    "./cn": {
+      "types": "./dist/cn.d.ts",
+      "default": "./dist/cn.js"
+    }
+  },
+  "scripts": {
+    "cleanup": "rimraf ./dist",
+    "build": "pnpm run cleanup && tsc",
+    "lint": "oxlint . --quiet",
+    "lint:fix": "oxlint . --fix",
+    "format": "oxfmt . --check",
+    "format:fix": "oxfmt .",
+    "typecheck": "tsc --noEmit",
+    "quality-check": "concurrently \"pnpm run format\" \"pnpm run lint\" \"pnpm run typecheck\""
+  },
+  "dependencies": {
+    "es-toolkit": "catalog:",
+    "zod": "catalog:",
+    "clsx": "catalog:",
+    "tailwind-merge": "catalog:css"
+  },
+  "devDependencies": {
+    "@mflow/oxfmt": "workspace:*",
+    "@mflow/oxlint": "workspace:*",
+    "@mflow/typescript": "workspace:*",
+    "@types/node": "catalog:types",
+    "concurrently": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint"
+  },
+  "peerDependencies": {
+    "es-toolkit": "catalog:",
+    "clsx": "catalog:",
+    "tailwind-merge": "catalog:css"
+  }
+}

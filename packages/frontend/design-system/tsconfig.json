@@ -1,0 +1,9 @@
+{
+  "extends": "@mflow/typescript/react.json",
+  "compilerOptions": {
+    "rootDirs": ["."],
+    "noEmit": true,
+    "types": ["vite/client", "unplugin-icons/types/react", "vitest/globals"]
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx"]
+}

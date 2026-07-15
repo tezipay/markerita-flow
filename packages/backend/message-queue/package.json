@@ -1,0 +1,43 @@
+{
+  "name": "@mflow/message-queue",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "dist",
+    "drizzle"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "cleanup": "rimraf ./dist",
+    "build": "pnpm run cleanup && tsc",
+    "format": "oxfmt . --check",
+    "format:fix": "oxfmt .",
+    "lint": "oxlint . --quiet",
+    "lint:fix": "oxlint . --fix",
+    "typecheck": "tsc --noEmit",
+    "quality-check": "concurrently \"pnpm run format\" \"pnpm run lint\" \"pnpm run typecheck\""
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@mflow/oxfmt": "workspace:*",
+    "@mflow/oxlint": "workspace:*",
+    "@mflow/typescript": "workspace:*",
+    "@types/node": "catalog:types",
+    "concurrently": "catalog:",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint",
+    "rimraf": "catalog:",
+    "zod": "catalog:"
+  }
+}

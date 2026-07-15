@@ -1,0 +1,22 @@
+{
+  "name": "@mflow/typescript",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "files": [
+    "package.json",
+    "common.json",
+    "node.json",
+    "react.json"
+  ],
+  "type": "module",
+  "exports": {
+    "./common.json": "./common.json",
+    "./node.json": "./node.json",
+    "./react.json": "./react.json"
+  },
+  "devDependencies": {
+    "typescript": "catalog:",
+    "vite": "catalog:bundler"
+  }
+}

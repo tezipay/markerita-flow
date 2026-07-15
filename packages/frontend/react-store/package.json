@@ -1,0 +1,53 @@
+{
+  "name": "@mflow/react-store",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "sideEffects": false,
+  "main": "./dist/index.es.js",
+  "module": "./dist/index.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.es.js"
+    }
+  },
+  "scripts": {
+    "cleanup": "rimraf dist",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint . --fix",
+    "format": "oxfmt . --check",
+    "format:fix": "oxfmt .",
+    "typecheck": "tsc --noEmit",
+    "build": "pnpm run cleanup && vite build",
+    "quality-check": "concurrently \"pnpm run format\" \"pnpm run lint\" \"pnpm run typecheck\""
+  },
+  "dependencies": {
+    "@mflow/utils": "workspace:*",
+    "es-toolkit": "catalog:",
+    "react": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@mflow/oxfmt": "workspace:*",
+    "@mflow/oxlint": "workspace:*",
+    "@mflow/typescript": "workspace:*",
+    "@types/node": "catalog:types",
+    "@types/react": "catalog:types",
+    "@vitejs/plugin-react": "catalog:bundler",
+    "oxfmt": "catalog:",
+    "oxlint": "catalog:lint",
+    "oxlint-tsgolint": "catalog:lint",
+    "rimraf": "catalog:",
+    "vite": "catalog:bundler",
+    "vite-plugin-dts": "catalog:bundler",
+    "vite-plugin-externalize-deps": "catalog:bundler",
+    "vitest": "catalog:test"
+  },
+  "peerDependencies": {
+    "es-toolkit": "catalog:",
+    "react": "catalog:",
+    "@mflow/utils": "workspace:*"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "input": [
+    "packages/**/*.css"
+  ],
+  "options": {
+    "strict": true,
+    "format": "ts",
+    "declaration": false,
+    "allowNameMismatch": true
+  }
+}
