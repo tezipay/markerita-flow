@@ -1,159 +1,215 @@
-# Turborepo starter
+# Markerita Flow
 
-This Turborepo starter is maintained by the Turborepo core team.
+## What this is
 
-## Using this example
+**Markerita Flow** is a full-stack TypeScript monorepo for building modern web applications using a microservices architecture. It combines a React Router-based frontend web application with a Hono-powered backend service ecosystem, all orchestrated through Turborepo for efficient builds and development. The project emphasizes code quality, type safety, and architectural separation of concerns across multiple shared packages.
 
-Run the following command:
+### Stack
 
-```sh
-npx create-turbo@latest
+- **Language(s):** TypeScript, with Tailwind CSS and other configuration files
+- **Framework / runtime:** React Router 8 (frontend), Hono 4 + Node.js (backend), Turborepo (build orchestration)
+- **Notable libraries:** React 19, Drizzle ORM (database), Zustand (state management), TanStack React Form & Table, shadcn/react (UI components), Pino + Winston (logging), @piplup/di3 (dependency injection)
+
+---
+
+## How it's organized
+
+```
+apps/
+  web/              React Router app with SSR, TailwindCSS, data loading
+  backend/
+    auth-service/  Hono-based authentication microservice
+
+packages/
+  dto/              Data Transfer Objects (Zod schemas, shared types)
+  utils/            Shared utilities (routing, env, object, cn helpers)
+  backend/          Backend infrastructure packages
+    config/        Environment & configuration management
+    db/            Drizzle ORM schema & database client
+    db-schema/     Database schema definitions
+    hono/          Hono HTTP framework setup & middleware
+    logger/        Pino & Winston logging configuration
+    decorators/    Decorator utilities for DI & metadata
+    message-queue/ Message queue abstractions
+    redis/         Redis client wrapper
+  frontend/         Frontend infrastructure packages
+    design-system/ React component library (Base UI, charts, forms)
+    react-store/   State management with React context
+  code-infra/       Development tooling configurations
+    typescript/    Shared TypeScript configs (common, node, react)
+    oxfmt/         Code formatting configs
+    oxlint/        Linting configurations
+    stylelint/     CSS linting configs (Not Configured)
+
+scripts/            Automation utilities (cleanup, infra management, formatting)
+infra/              Infrastructure-as-code (Docker, compose files)
 ```
 
-## What's inside?
+**How it fits together:** Requests flow into the React Router app (`web`), which imports components and hooks from the shared frontend packages (`design-system`, `react-store`) and communicates with the backend via the `auth-service` (and future services). Backend services run on Hono and share infrastructure through packages like `@mflow/db`, `@mflow/config`, `@mflow/logger`, and `@mflow/decorators`. All packages use strict separation—frontend and backend code never mix; shared logic lives in `utils` or `dto`. Turborepo orchestrates building and development across all packages with task dependencies and caching.
 
-This Turborepo includes the following packages/apps:
+---
 
-### Apps and Packages
+## How to run it
 
-- `docs`: a [Next.js](https://nextjs.org/) app
-- `web`: another [Next.js](https://nextjs.org/) app
-- `@repo/ui`: a stub React component library shared by both `web` and `docs` applications
-- `@repo/eslint-config`: `eslint` configurations (includes `eslint-config-next` and `eslint-config-prettier`)
-- `@repo/typescript-config`: `tsconfig.json`s used throughout the monorepo
+### Prerequisites
+- Node.js ≥ 22
+- pnpm 11.9.0 (configured in package.json)
 
-Each package/app is 100% [TypeScript](https://www.typescriptlang.org/).
+### Installation
 
-### Utilities
-
-This Turborepo has some additional tools already setup for you:
-
-- [TypeScript](https://www.typescriptlang.org/) for static type checking
-- [ESLint](https://eslint.org/) for code linting
-- [Prettier](https://prettier.io) for code formatting
-
-### Build
-
-To build all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
-turbo build
+```bash
+# Install dependencies (uses pnpm workspace)
+pnpm install
 ```
 
-Without global `turbo`, use your package manager:
+### Development
 
-```sh
-cd my-turborepo
-npx turbo build
-pnpm dlx turbo build
-pnpm exec turbo build
-```
-
-You can build a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
-
-```sh
-turbo build --filter=docs
-```
-
-Without global `turbo`:
-
-```sh
-npx turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-pnpm exec turbo build --filter=docs
-```
-
-### Develop
-
-To develop all apps and packages, run the following command:
-
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
-
-```sh
-cd my-turborepo
+```bash
+# Run all dev servers (web app + backend services)
 turbo dev
+
+# Or with global turbo installed:
+turbo dev
+
+# Develop just the web app
+turbo dev --filter=@mflow/web
+
+# Develop just the auth service
+turbo dev --filter=@mflow/auth-service
 ```
 
-Without global `turbo`, use your package manager:
+The web app runs on `http://localhost:5173` by default.
 
-```sh
-cd my-turborepo
-npx turbo dev
-pnpm exec turbo dev
-pnpm exec turbo dev
+### Building
+
+```bash
+# Build all packages and apps
+turbo build
+
+# Build a specific package
+turbo build --filter=@mflow/design-system
 ```
 
-You can develop a specific package by using a [filter](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters):
+### Code Quality
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+```bash
+# Format check all files
+pnpm format
 
-```sh
-turbo dev --filter=web
+# Auto-fix formatting
+pnpm format:fix
+
+# Run all quality checks (lint, format, typecheck)
+turbo run quality-check
+
+# Run linting
+turbo run lint
+turbo run lint:fix
+
+# CSS linting
+turbo run stylelint
+turbo run stylelint:fix
 ```
 
-Without global `turbo`:
+### Infrastructure
 
-```sh
-npx turbo dev --filter=web
-pnpm exec turbo dev --filter=web
-pnpm exec turbo dev --filter=web
+```bash
+# Start local infrastructure (Docker Compose)
+pnpm infra:up
+
+# Stop infrastructure
+pnpm infra:down
 ```
 
-### Remote Caching
+### Environment Variables
 
-> [!TIP]
-> Vercel Remote Cache is free for all plans. Get started today at [vercel.com](https://vercel.com/signup?utm_source=remote-cache-sdk&utm_campaign=free_remote_cache).
+The project uses `.env` files for configuration. Key variables are managed via `@dotenvx/dotenvx`. See `.env` for required variables for backend services.
 
-Turborepo can use a technique known as [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching) to share cache artifacts across machines, enabling you to share build caches with your team and CI/CD pipelines.
+---
 
-By default, Turborepo will cache locally. To enable Remote Caching you will need an account with Vercel. If you don't have an account you can [create one](https://vercel.com/signup?utm_source=turborepo-examples), then enter the following commands:
+## Architecture & Key Packages
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed (recommended):
+### Frontend Layer (`apps/web`)
 
-```sh
-cd my-turborepo
-turbo login
-```
+- **Framework:** React Router 8 with server-side rendering (SSR)
+- **Styling:** TailwindCSS 4 with PostCSS
+- **State:** Zustand (via `@mflow/react-store`) + React Context via HOCs
+- **UI Components:** `@mflow/design-system` (shadcn/react, Base UI, Recharts, cmdk, date pickers, tables)
+- **Internationalization:** react-intl
+- **Entry Point:** `apps/web/app/root.tsx` (layout + error boundary), `app/app.tsx` (main component)
 
-Without global `turbo`, use your package manager:
+### Backend Services (`apps/backend/auth-service` & `packages/backend/*`)
 
-```sh
-cd my-turborepo
-npx turbo login
-pnpm exec turbo login
-pnpm exec turbo login
-```
+- **HTTP Framework:** Hono 4 with Node.js adapter
+- **Database:** Drizzle ORM 1.0 RC with PostgreSQL (via `@neondatabase/serverless`)
+- **Configuration:** Zod-based config validation (`@mflow/config`)
+- **Logging:** Pino & Winston via `@mflow/logger`
+- **Dependency Injection:** @piplup/di3 decorators via `@mflow/decorators`
+- **Data Validation:** Zod schemas shared through `@mflow/dto`
 
-This will authenticate the Turborepo CLI with your [Vercel account](https://vercel.com/docs/concepts/personal-accounts/overview).
+### Shared Infrastructure
 
-Next, you can link your Turborepo to your Remote Cache by running the following command from the root of your Turborepo:
+| Package | Purpose | Key Exports |
+|---------|---------|------------|
+| `@mflow/dto` | Data Transfer Objects & validation | Zod schemas for API contracts |
+| `@mflow/utils` | Cross-cutting utilities | `cn()` (class merge), env validation, router helpers, object utilities |
+| `@mflow/config` | Configuration management | Environment variable loading & validation |
+| `@mflow/db` | Database client & queries | Drizzle ORM setup, schema types |
+| `@mflow/hono` | HTTP framework setup | Hono app factory, middleware |
+| `@mflow/logger` | Structured logging | Pino & Winston instances |
+| `@mflow/decorators` | Metadata & DI decorators | Class decorators for IoC container |
+| `@mflow/design-system` | UI component library | 100+ React components, Tailwind utilities, CSS modules |
+| `@mflow/react-store` | State management | Zustand + React Context HOCs |
 
-With [global `turbo`](https://turborepo.dev/docs/getting-started/installation#global-installation) installed:
+### Development Tools (`packages/code-infra`)
 
-```sh
-turbo link
-```
+- **Formatting:** oxfmt (Rust-based, 0.57.0)
+- **Linting:** oxlint (Rust-based, 1.72.0) + eslint-plugin-unused-imports
+- **TypeScript:** Shared configs for common, Node, and React environments
+- **CSS Linting:** stylelint with Tailwind & stylistic rules
 
-Without global `turbo`:
+---
 
-```sh
-npx turbo link
-pnpm exec turbo link
-pnpm exec turbo link
-```
+## Project Conventions
 
-## Useful Links
+1. **No frontend/backend mixing:** Utilities and constants shared between frontend and backend must live in dedicated packages (`packages/utils`, `packages/dto`, `packages/backend/config`, etc.).
+2. **Workspace package naming:** All internal packages use `@mflow/` scope (e.g., `@mflow/design-system`).
+3. **Catalog-driven dependencies:** pnpm catalog mode enforces consistent versions across the monorepo.
+4. **Quality-check task:** Every package implements `quality-check` script combining format, lint, and typecheck.
+5. **ESM modules:** All packages use `"type": "module"` for native ES modules.
 
-Learn more about the power of Turborepo:
+---
 
-- [Tasks](https://turborepo.dev/docs/crafting-your-repository/running-tasks)
-- [Caching](https://turborepo.dev/docs/crafting-your-repository/caching)
-- [Remote Caching](https://turborepo.dev/docs/core-concepts/remote-caching)
-- [Filtering](https://turborepo.dev/docs/crafting-your-repository/running-tasks#using-filters)
-- [Configuration Options](https://turborepo.dev/docs/reference/configuration)
-- [CLI Usage](https://turborepo.dev/docs/reference/command-line-reference)
+## Key Commands Reference
+
+| Command | Purpose |
+|---------|---------|
+| `pnpm install` | Install dependencies |
+| `turbo dev` | Start all development servers |
+| `turbo build` | Build all packages |
+| `turbo run quality-check` | Lint, format check, typecheck all |
+| `pnpm format:fix` | Auto-fix code formatting |
+| `pnpm cleanup` | Remove build artifacts & .turbo cache |
+| `pnpm infra:up` | Start Docker infrastructure |
+| `pnpm infra:down` | Stop Docker infrastructure |
+| `turbo build --filter=<package>` | Build specific package |
+| `turbo dev --filter=<package>` | Develop specific package |
+
+---
+
+## Tech Debt & Future Considerations
+
+- **Message Queue & Redis:** Packages exist (`message-queue`, `redis`) but may not be fully utilized yet
+- **Database Migrations:** Drizzle Kit (`drizzle:postgres:generate`, `drizzle:postgres:check`) ready for schema evolution
+- **Testing:** Vitest configured in catalog but no test files observed yet—implement unit/integration tests
+- **API Documentation:** No OpenAPI/GraphQL schemas found; consider adding for backend services
+
+---
+
+## Getting Help
+
+- **Turborepo Docs:** https://turborepo.dev/
+- **React Router:** https://reactrouter.com/
+- **Hono:** https://hono.dev/
+- **Drizzle ORM:** https://orm.drizzle.team/
+- **pnpm Workspaces:** https://pnpm.io/workspaces
